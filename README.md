@@ -1,6 +1,6 @@
 # Ôn Thi Trắc Nghiệm Lịch Sử Đảng Cộng Sản Việt Nam — 362 Câu
 
-Ứng dụng web ôn thi cuối kỳ môn **Lịch sử Đảng Cộng sản Việt Nam** (362 câu hỏi trắc nghiệm chia theo 3 chương), hoạt động độc lập trên trình duyệt (mở trực tiếp `index.html` offline hoặc host trên GitHub Pages) và lưu tiến độ tự động qua `localStorage`.
+Ứng dụng web ôn thi cuối kỳ môn **Lịch sử Đảng Cộng sản Việt Nam** (362 câu hỏi trắc nghiệm chia theo 3 chương), hoạt động độc lập trên trình duyệt và lưu tiến độ tự động qua `localStorage`.
 
 ## Cấu trúc thư mục
 
@@ -34,9 +34,3 @@
 - **Ôn tập câu sai & Câu đã lưu**: Tự động tổng hợp câu làm sai, lọc theo chương, đánh dấu câu hỏi quan trọng.
 - **Tra cứu nhanh**: Tìm kiếm theo từ khóa tiếng Việt có dấu / không dấu, số câu (`#1` – `#362`) hoặc mã đề (`C1-THI-251`, `C2-THI-243`, `C3-TLHDHT`...).
 - **Giao diện Sáng / Tối (Dark Mode)**, hỗ trợ phím tắt (`1-4` chọn đáp án, `←/→` chuyển câu, `S` lưu câu, `F` cắm cờ) và **Sao lưu / Khôi phục** tiến độ bằng file `.json`.
-
-## Hướng dẫn Deploy lên GitHub Pages
-
-1. Push toàn bộ thư mục (`index.html`, `css/`, `js/`, `.nojekyll`, `README.md`) lên repository GitHub của bạn.
-2. Vào **Settings** → **Pages** của repository.
-3. Tại mục **Build and deployment** → **Source**, chọn **Deploy from a branch**, chọn nhánh `main` (thư mục `/ (root)`) và nhấn **Save**.
