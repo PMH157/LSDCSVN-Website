@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Thi Trắc Nghiệm Lịch Sử Đảng Cộng Sản Việt Nam — 362 Câu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 transition-colors">
+
+  <!-- Sticky Top Header -->
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-2">
+      <!-- Brand Home Button -->
+      <button id="brand-home-btn" type="button" class="flex items-center gap-2.5 text-left focus:outline-none">
+        <span class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-600 to-brand-800 text-white shadow-sm flex items-center justify-center shrink-0" data-icon="book-open-check" data-icon-class="w-5 h-5"></span>
+        <span>
+          <span class="block text-sm sm:text-base font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
+            LSĐ <span class="text-brand-600 dark:text-brand-500">362</span>
+          </span>
+          <span class="hidden sm:block text-[11px] text-slate-500 dark:text-slate-400 leading-tight">
+            Ôn thi cuối kỳ · 3 Chương
+          </span>
+        </span>
+      </button>
+
+      <!-- Desktop Pill Nav -->
+      <nav id="desktop-nav" class="hidden md:flex bg-slate-100 dark:bg-slate-800/80 p-1 rounded-xl gap-1">
+        <button type="button" data-nav="home" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 transition">
+          <span data-icon="layout-dashboard" data-icon-class="w-3.5 h-3.5"></span>
+          <span>Trang chủ</span>
+        </button>
+        <button type="button" data-nav="wrong" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 transition">
+          <span data-icon="alert-circle" data-icon-class="w-3.5 h-3.5"></span>
+          <span>Câu sai</span>
+          <span id="nav-wrong-badge" class="hidden px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-rose-500 text-white leading-tight">0</span>
+        </button>
+        <button type="button" data-nav="saved" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 transition">
+          <span data-icon="bookmark" data-icon-class="w-3.5 h-3.5"></span>
+          <span>Đã lưu</span>
+          <span id="nav-saved-badge" class="hidden px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-amber-500 text-white leading-tight">0</span>
+        </button>
+        <button type="button" data-nav="bank" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 transition">
+          <span data-icon="search" data-icon-class="w-3.5 h-3.5"></span>
+          <span>Tra cứu</span>
+        </button>
+        <button type="button" data-nav="history" class="nav-tab px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1.5 transition">
+          <span data-icon="bar-chart-3" data-icon-class="w-3.5 h-3.5"></span>
+          <span>Lịch sử</span>
+        </button>
+      </nav>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-1.5">
+        <button id="theme-toggle-btn" type="button" aria-label="Đổi giao diện sáng/tối" class="w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300 transition">
+          <span id="theme-icon-slot"></span>
+        </button>
+        <button id="mobile-menu-btn" type="button" aria-label="Menu" class="md:hidden w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300 transition">
+          <span data-icon="menu" data-icon-class="w-4 h-4"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobile-nav" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-2 py-2">
+      <div class="grid grid-cols-5 gap-1">
+        <button type="button" data-nav="home" class="mnav-tab relative py-2 px-1 rounded-xl flex flex-col items-center gap-1 text-[11px] font-medium transition">
+          <span data-icon="layout-dashboard" data-icon-class="w-4 h-4"></span>
+          <span>Trang chủ</span>
+        </button>
+        <button type="button" data-nav="wrong" class="mnav-tab relative py-2 px-1 rounded-xl flex flex-col items-center gap-1 text-[11px] font-medium transition">
+          <span data-icon="alert-circle" data-icon-class="w-4 h-4"></span>
+          <span>Câu sai</span>
+          <span id="mnav-wrong-badge" class="hidden absolute top-1 right-2.5 px-1.5 py-0.5 text-[9px] font-bold rounded-full bg-rose-500 text-white">0</span>
+        </button>
+        <button type="button" data-nav="saved" class="mnav-tab relative py-2 px-1 rounded-xl flex flex-col items-center gap-1 text-[11px] font-medium transition">
+          <span data-icon="bookmark" data-icon-class="w-4 h-4"></span>
+          <span>Đã lưu</span>
+        </button>
+        <button type="button" data-nav="bank" class="mnav-tab relative py-2 px-1 rounded-xl flex flex-col items-center gap-1 text-[11px] font-medium transition">
+          <span data-icon="search" data-icon-class="w-4 h-4"></span>
+          <span>Tra cứu</span>
+        </button>
+        <button type="button" data-nav="history" class="mnav-tab relative py-2 px-1 rounded-xl flex flex-col items-center gap-1 text-[11px] font-medium transition">
+          <span data-icon="bar-chart-3" data-icon-class="w-4 h-4"></span>
+          <span>Lịch sử</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Dynamic Application Mount -->
+  <main id="app-root" class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-7"></main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 py-4 text-xs text-slate-500 dark:text-slate-400 bg-white/90 dark:bg-slate-900/90">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 flex flex-col md:flex-row items-center justify-between gap-2 text-center">
+      <p>Ngân hàng 362 câu trắc nghiệm Lịch sử Đảng Cộng sản Việt Nam · Tiến độ lưu tự động trên trình duyệt.</p>
+      <p class="text-[11px] text-slate-400 dark:text-slate-500">Phím tắt: 1-4 chọn đáp án · ←/→ chuyển câu · S lưu câu · F cắm cờ</p>
+    </div>
+  </footer>
+
+  <!-- Hidden File Input for Restore -->
+  <input type="file" id="import-file-input" accept=".json,application/json" class="hidden" />
+
+  <!-- Confirm Modal Backdrop -->
+  <div id="modal-backdrop" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl">
+      <div class="flex items-start gap-3.5">
+        <div id="modal-icon-wrap" class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0"></div>
+        <div class="flex-1 min-w-0">
+          <h3 id="modal-title" class="text-base font-bold text-slate-900 dark:text-white"></h3>
+          <p id="modal-body" class="mt-1.5 text-sm text-slate-600 dark:text-slate-400 leading-relaxed"></p>
+        </div>
+      </div>
+      <div id="modal-actions" class="mt-5 flex items-center justify-end gap-2"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Scripts (tương thích cả mở trực tiếp file:// offline lẫn GitHub Pages) -->
+  <script src="js/icons.js"></script>
+  <script src="js/data/chapters.js"></script>
+  <script src="js/data/chapter1.js"></script>
+  <script src="js/data/chapter2.js"></script>
+  <script src="js/data/chapter3.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
